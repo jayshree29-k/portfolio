@@ -150,7 +150,7 @@ function App() {
   const [projectsPerPage, setProjectsPerPage] = useState(getProjectsPerPage)
   const formspreeEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT
   const hasConfiguredEndpoint = typeof formspreeEndpoint === 'string'
-    && formspreeEndpoint.startsWith('https://formspree.io/f/')
+    && /^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(formspreeEndpoint)
   const filteredProjects = projectFilter === 'All'
     ? projects
     : projects.filter((project) => project.category.includes(projectFilter))
